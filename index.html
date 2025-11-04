@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Player Audio Hub</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #1e3a8a, #0f172a);
+      color: #f8fafc;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    h1 {
+      margin-top: 3rem;
+      font-size: 2.5rem;
+      background: linear-gradient(to right, #60a5fa, #a78bfa);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .search-box {
+      margin-top: 2rem;
+      display: flex;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 0.75rem 1rem;
+      border-radius: 12px;
+      backdrop-filter: blur(6px);
+    }
+
+    input {
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      border: none;
+      width: 220px;
+      outline: none;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+    }
+
+    input::placeholder {
+      color: #cbd5e1;
+    }
+
+    button {
+      background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+      border: none;
+      border-radius: 8px;
+      padding: 0.6rem 1.2rem;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      opacity: 0.9;
+    }
+
+    .audio-list {
+      margin-top: 2rem;
+      width: 90%;
+      max-width: 600px;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .audio-item {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      transition: transform 0.2s ease;
+    }
+
+    .audio-item:hover {
+      transform: translateY(-3px);
+    }
+
+    .audio-title {
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #93c5fd;
+    }
+
+    audio {
+      width: 100%;
+      outline: none;
+    }
+
+    .empty {
+      margin-top: 2rem;
+      font-size: 1.1rem;
+      color: #cbd5e1;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <h1>🎧 Player Audio Hub</h1>
+
+  <div class="search-box">
+    <input id="username" type="text" placeholder="Enter player username..." />
+    <button onclick="fetchAudios()">Go</button>
+  </div>
+
+  <div id="audioList" class="audio-list"></div>
+
+  <script>
+    const mockDatabase = {
+      pekora: [
+        { title: "Peko Laugh Remix", url: "https://cdn.pixabay.com/download/audio/2022/03/15/audio_12f4e85c76.mp3?filename=funny-sound-1.mp3" },
+        { title: "Rabbit Jump", url: "https://cdn.pixabay.com/download/audio/2021/08/04/audio_1fa4f8a6e1.mp3?filename=click-sound-1.mp3" },
+      ],
+      luna: [
+        { title: "Luna Theme", url: "https://cdn.pixabay.com/download/audio/2022/02/24/audio_5293d7a5a3.mp3?filename=cute-theme.mp3" },
+      ],
+      marine: [
+        { title: "Pirate Chant", url: "https://cdn.pixabay.com/download/audio/2022/03/09/audio_086e67f5f1.mp3?filename=pirate-song.mp3" },
+        { title: "Ocean Waves", url: "https://cdn.pixabay.com/download/audio/2021/09/15/audio_5a3167b423.mp3?filename=waves.mp3" },
+      ]
+    };
+
+    function fetchAudios() {
+      const username = document.getElementById("username").value.trim().toLowerCase();
+      const container = document.getElementById("audioList");
+      container.innerHTML = "";
+
+      if (!username) {
+        container.innerHTML = `<div class="empty">Please enter a username.</div>`;
+        return;
+      }
+
+      const audios = mockDatabase[username];
+
+      if (!audios) {
+        container.innerHTML = `<div class="empty">No audios found for <strong>${username}</strong>.</div>`;
+        return;
+      }
+
+      audios.forEach(audio => {
+        const item = document.createElement("div");
+        item.className = "audio-item";
+        item.innerHTML = `
+          <div class="audio-title">${audio.title}</div>
+          <audio controls>
+            <source src="${audio.url}" type="audio/mpeg">
+            Your browser does not support the audio element.
+          </audio>
+        `;
+        container.appendChild(item);
+      });
+    }
+  </script>
+</body>
+</html>
